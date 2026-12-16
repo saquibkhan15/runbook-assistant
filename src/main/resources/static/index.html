@@ -42,7 +42,7 @@
 <body>
 <header>
   <h1>Runbook Assistant <span style="font-weight:400;opacity:.75">for Kestrel Payments (fictional company)</span></h1>
-  <div class="meta" id="info">loading.</div>
+  <div class="meta" id="info">loading…</div>
 </header>
 <main>
   <div class="card">
@@ -52,7 +52,7 @@
     <div class="row">
       <button id="ask">Ask</button>
       <label><input type="checkbox" id="retrievalOnly"> Retrieval-only baseline (no model)</label>
-      <span class="spinner" id="spinner">Thinking. a local CPU model can take 20 to 60 seconds.</span>
+      <span class="spinner" id="spinner">Thinking… a local CPU model can take 20 to 60 seconds.</span>
     </div>
   </div>
 
@@ -84,7 +84,7 @@ EXAMPLES.forEach(e => { const c = document.createElement("span"); c.className = 
 async function loadInfo() {
   try {
     const i = await (await fetch("/api/info")).json();
-    $("info").textContent = `chat: ${i.chatModel} � embeddings: ${i.embeddingModel} � top-k ${i.topK} � local only`;
+    $("info").textContent = `chat: ${i.chatModel} · embeddings: ${i.embeddingModel} · top-k ${i.topK} · local only`;
   } catch { $("info").textContent = "info unavailable"; }
 }
 async function loadDocs() {
@@ -118,19 +118,19 @@ function render(d, error) {
   const t = d.timings;
   r.innerHTML = `<span class="badge ${d.status}">${d.status.replace(/_/g," ")}</span>
     <div class="answer">${answer}</div>
-    <div class="detail">${esc(d.statusDetail)}${d.invalidCitations.length ? " � invalid citations: " + d.invalidCitations.map(n=>"S"+n).join(", ") : ""}</div>
-    <div class="timing">retrieval ${t.retrievalMs} ms � generation ${t.generationMs} ms � total ${t.totalMs} ms � model ${esc(d.chatModel)}</div>
+    <div class="detail">${esc(d.statusDetail)}${d.invalidCitations.length ? " · invalid citations: " + d.invalidCitations.map(n=>"S"+n).join(", ") : ""}</div>
+    <div class="timing">retrieval ${t.retrievalMs} ms · generation ${t.generationMs} ms · total ${t.totalMs} ms · model ${esc(d.chatModel)}</div>
     ${d.sources.length ? "<h4>Sources retrieved</h4>" : ""}
     ${d.sources.map(s => `<details class="${s.cited ? "cited" : ""}" ${s.cited ? "open" : ""}>
-        <summary><b>${s.id}</b> ${esc(s.docId)}: ${esc(s.docTitle)} > ${esc(s.heading)} ${s.cited ? "� <b>cited</b>" : ""}</summary>
-        <div class="scores">semantic similarity ${s.vectorSimilarity} (rank ${s.vectorRank || "-"}) � keyword rank ${s.keywordRank || "-"} � fused score ${s.fusedScore}</div>
+        <summary><b>${s.id}</b> ${esc(s.docId)}: ${esc(s.docTitle)} › ${esc(s.heading)} ${s.cited ? "· <b>cited</b>" : ""}</summary>
+        <div class="scores">semantic similarity ${s.vectorSimilarity} (rank ${s.vectorRank || "–"}) · keyword rank ${s.keywordRank || "–"} · fused score ${s.fusedScore}</div>
         <div class="excerpt">${esc(s.excerpt)}</div></details>`).join("")}`;
 }
 
 $("ask").onclick = ask;
 $("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
 $("reindex").onclick = async () => {
-  $("reindexMsg").textContent = "re-indexing.";
+  $("reindexMsg").textContent = "re-indexing…";
   const res = await fetch("/api/reindex", { method:"POST" }); const r = await res.json();
   $("reindexMsg").textContent = res.ok ? `added ${r.added}, updated ${r.updated}, unchanged ${r.unchanged}, removed ${r.removed} in ${r.durationMs} ms` : r.error;
   loadDocs();

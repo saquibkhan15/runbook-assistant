@@ -31,7 +31,7 @@ flowchart TD
     APP --> BEDROCK["Amazon Bedrock"]
     APP --> PROXY["RDS Proxy"]
     PROXY --> DB[("Aurora PostgreSQL with pgvector")]
-    S3[("Versioned S3 runbooks") ] --> QUEUE["Optional SQS ingestion queue and DLQ"]
+    S3[("Versioned S3 runbooks")] --> QUEUE["Optional SQS ingestion queue and DLQ"]
     QUEUE --> WORKER["Proposed ingestion worker"]
     WORKER --> BEDROCK
     WORKER --> DB
