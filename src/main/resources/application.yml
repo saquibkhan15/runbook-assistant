@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: runbook-assistant
+  datasource:
+    url: jdbc:postgresql://localhost:5433/runbooks
+    username: runbooks
+    password: runbooks
+  sql:
+    init:
+      mode: always
+  threads:
+    virtual:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+assistant:
+  corpus-dir: corpus
+  ingest-on-startup: true
+  chunk-max-chars: 1200
+  retrieval:
+    top-k: 4
+    candidate-k: 20
+    rrf-k: 60
+    # Tuned on eval/dev-questions.json only (see docs/evaluation.md)
+    min-similarity: 0.66
+  ollama:
+    base-url: http://localhost:11434
+    chat-model: qwen3.5:4b
+    embedding-model: nomic-embed-text
+    embedding-dimensions: 768
+    query-prefix: "search_query: "
+    document-prefix: "search_document: "
+    disable-thinking: true
+    num-ctx: 4096
+    num-predict: 350
+    temperature: 0.0
+    timeout-seconds: 180
+    warm-up: true
+  eval:
+    enabled: false
+    questions-file: eval/heldout-questions.json
+    mode: FULL
+    output-dir: eval-results
+
+logging:
+  level:
+    com.runbookassistant: INFO

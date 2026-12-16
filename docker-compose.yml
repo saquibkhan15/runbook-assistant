@@ -1,0 +1,21 @@
+# PostgreSQL 17 with the pgvector extension. Port 5433 avoids clashing with any local PostgreSQL.
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.1-pg17
+    container_name: runbook-assistant-db
+    environment:
+      POSTGRES_DB: runbooks
+      POSTGRES_USER: runbooks
+      POSTGRES_PASSWORD: runbooks
+    ports:
+      - "5433:5432"
+    volumes:
+      - runbook-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U runbooks -d runbooks"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  runbook-pgdata:

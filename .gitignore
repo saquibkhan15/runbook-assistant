@@ -1,0 +1,17 @@
+target/
+eval-results/
+diagnostics.txt
+.idea/
+*.iml
+.vscode/
+
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
