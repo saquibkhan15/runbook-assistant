@@ -1,4 +1,6 @@
 server:
+  # Listen on this machine only; the app has no authentication.
+  address: 127.0.0.1
   port: 8080
 
 spring:

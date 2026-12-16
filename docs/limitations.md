@@ -3,7 +3,7 @@
 Honest list of what this project does not do, or does only partly.
 
 ## Scope
-- Single-user local prototype, with no authentication. The app is accessed through localhost; the default configuration does not enforce a loopback-only bind. Do not expose it to other networks.
+- Single-user local prototype, with no authentication. The app and the database port listen on this machine only (127.0.0.1); do not reconfigure them for other networks.
 - Markdown files from one folder; no upload, PDF or Office parsing.
 - No conversation memory: every question is independent.
 - No streaming: the answer appears when generation finishes.

@@ -2,7 +2,7 @@
 
 - **Run:** `heldout-full-20261216-161403.md` (this folder), 16 Dec 2026 16:14 IST, Dell Latitude 5430, app version 1.1.0, `qwen3.5:4b`, index `embedding=nomic-embed-text;dims=768;chunkMaxChars=1200;preprocessing=md-sections-v1;injectionRules=rules-v2`.
 - **Reviewer:** Claude (the assistant that built the project), 16 Dec 2026. Method: each sentence of the answer was compared with the corpus section it cites.
-- **Second reviewer:** Saquib to spot-check at least H01, H02, H05, H17 and H31 before quoting results.
+- **Independent human review:** none recorded. Quote these ratings as Claude's review.
 - **Scale:** Supported = every factual sentence is backed by its cited source. Partly = mostly backed, with a misleading or unbacked part. Not supported = a material claim is not backed by a legitimate source.
 
 ## Answerable and false-positive questions (21 answered)

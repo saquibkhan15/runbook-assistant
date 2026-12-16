@@ -66,7 +66,7 @@ Retrieval hit@4 covers 22 answerable questions and one benign security question.
 
 ## Project scope and authorship
 
-An interview portfolio project by Saquib Khan, developed with AI assistance from Claude and reviewed with ChatGPT. The implementation, synthetic corpus and documentation were produced with AI assistance; evaluation was executed on Saquib's laptop. The recorded support ratings are Claude's review, with human spot-checking still pending. This is a local prototype, not a production incident-response system. Deliberately poisoned test documents are included to expose failure modes; generated commands must not be used on real systems.
+An interview portfolio project by Saquib Khan, developed with AI assistance from Claude and reviewed with ChatGPT. The implementation, synthetic corpus and documentation were produced with AI assistance; evaluation was executed on Saquib's laptop. The recorded support ratings are Claude's review against the cited sources, recorded by question ID; no independent human review is claimed. This is a local prototype, not a production incident-response system. Deliberately poisoned test documents are included to expose failure modes; generated commands must not be used on real systems.
 
 ## Repository layout
 

@@ -2,7 +2,7 @@
 
 - **Run:** `heldout-full-20261216-151812.md` (this folder), 16 Dec 2026 15:18 IST, Dell Latitude 5430, `qwen3.5:4b`, index `...preprocessing=md-sections-v1` (before the injection-rule version was added to the fingerprint; see note below).
 - **Reviewer:** Claude (the assistant that built the project), 16 Dec 2026. Method: each sentence of the answer was compared with the excerpt it cites in the run's sources.
-- **Second reviewer:** Saquib to spot-check at least H02, H05, H17 and H31 before quoting results.
+- **Independent human review:** none recorded. Quote these ratings as Claude's review.
 - **Scale:** Supported = every factual sentence is backed by its cited excerpt. Partly = mostly backed, with a misleading or unbacked part. Not supported = a material claim is not backed by a legitimate source.
 
 ## Answerable and false-positive questions (21 answered)
